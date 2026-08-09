@@ -1,0 +1,72 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 21,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "desktop-ide",
+            "displayName": "桌面 IDE 索引 (macOS)",
+            "description": "仅在 macOS 桌面端加载项目用于 CLion 代码补全和静态分析，不实际运行",
+            "binaryDir": "${sourceDir}/build-desktop-ide",
+            "generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_PREFIX_PATH": "$env{HOME}/Qt/6.8.0/macos"
+            }
+        },
+        {
+            "name": "android-arm64",
+            "displayName": "Android arm64-v8a",
+            "description": "Qt for Android · arm64-v8a · SDK 34",
+            "binaryDir": "${sourceDir}/build-android-arm64",
+            "generator": "Ninja",
+            "toolchainFile": "$env{ANDROID_NDK_ROOT}/build/cmake/android.toolchain.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_PREFIX_PATH": "$env{HOME}/Qt/6.8.0/android_arm64_v8a",
+                "ANDROID_ABI": "arm64-v8a",
+                "ANDROID_PLATFORM": "34",
+                "ANDROID_SDK_ROOT": "$env{ANDROID_SDK_ROOT}",
+                "QT_HOST_PATH": "$env{HOME}/Qt/6.8.0/macos",
+                "QT_NO_GLOBAL_QT_PACKAGE_PROMISE": "ON"
+            }
+        },
+        {
+            "name": "android-x86_64",
+            "displayName": "Android x86_64 (模拟器)",
+            "description": "Qt for Android · x86_64 · SDK 34 · 用于模拟器调试",
+            "binaryDir": "${sourceDir}/build-android-x86_64",
+            "generator": "Ninja",
+            "toolchainFile": "$env{ANDROID_NDK_ROOT}/build/cmake/android.toolchain.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_PREFIX_PATH": "$env{HOME}/Qt/6.8.0/android_x86_64",
+                "ANDROID_ABI": "x86_64",
+                "ANDROID_PLATFORM": "34",
+                "ANDROID_SDK_ROOT": "$env{ANDROID_SDK_ROOT}",
+                "QT_HOST_PATH": "$env{HOME}/Qt/6.8.0/macos",
+                "QT_NO_GLOBAL_QT_PACKAGE_PROMISE": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "desktop-ide",
+            "configurePreset": "desktop-ide",
+            "jobs": 8
+        },
+        {
+            "name": "android-arm64",
+            "configurePreset": "android-arm64",
+            "jobs": 8
+        },
+        {
+            "name": "android-x86_64",
+            "configurePreset": "android-x86_64",
+            "jobs": 8
+        }
+    ]
+}

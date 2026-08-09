@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="qt_sources">
+        <item>https://download.qt.io/ministro/android/qt5/qt-5.14</item>
+    </array>
+    <array name="qt_libs">
+        <item>Qt6::Core</item>
+        <item>Qt6::Quick</item>
+        <item>Qt6::QuickControls2</item>
+        <item>Qt6::Qml</item>
+        <item>Qt6::Xml</item>
+        <item>Qt6::Network</item>
+        <item>Qt6::Concurrent</item>
+        <item>Qt6::Sql</item>
+        <item>Qt6::Widgets</item>
+    </array>
+</resources>

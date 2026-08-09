@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="QtSettings">
-    <option name="myCurrentProfile" value="Debug" />
+    <option name="myCurrentProfile" value="buildAndroidApk" />
     <option name="mySettingsPerProfile">
       <map>
         <entry key="Debug">
@@ -21,6 +21,14 @@
           </value>
         </entry>
         <entry key="Release">
+          <value>
+            <PerProfileState>
+              <option name="myQmlPath" value="/opt/homebrew/opt/qt/share/qt/qml" />
+              <option name="myQtBinPath" value="/opt/homebrew/opt/qt/bin" />
+            </PerProfileState>
+          </value>
+        </entry>
+        <entry key="buildAndroidApk">
           <value>
             <PerProfileState>
               <option name="myQmlPath" value="/opt/homebrew/opt/qt/share/qt/qml" />

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.21)
 project(NezhaGuard)
 
 set(CMAKE_CXX_STANDARD 26)
@@ -7,6 +7,14 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
 option(CLI_ONLY "Build CLI-only without Qt GUI" OFF)
+option(BUILD_ANDROID "Build for Android (uses android/ CMakeLists.txt)" OFF)
+
+# ── Android 构建委托 ──────────────────────────────────────────────────────────
+if(BUILD_ANDROID OR ANDROID)
+    message(STATUS "哪吒网络安全 · Android 构建模式 · ABI: ${ANDROID_ABI}")
+    add_subdirectory(android)
+    return()
+endif()
 
 add_compile_definitions($<$<CONFIG:Debug>:NEZHAGUARD_DEBUG>)
 
