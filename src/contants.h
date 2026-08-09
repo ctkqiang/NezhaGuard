@@ -11,8 +11,9 @@ namespace Nezha::Configuration {
     public:
         ApplicationConstants() = delete;
 
-        static constexpr const char *ApplicationVersion = "v0.0.1";
+        static constexpr auto ApplicationVersion = "v0.0.1";
         static constexpr bool ShowGui = true;
+        static constexpr bool ShowTui = false;
         static constexpr bool ShowOtherApplicationLogs = true;
 
         static constexpr int64_t AnomaliesQuarantineThreshold = 12;

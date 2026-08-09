@@ -43,6 +43,7 @@
 #include "src/embedded/os/macos_notification.h"
 #endif
 #include "src/tools/system_tool.h"
+#include "src/tui/tui_app.h"
 
 using namespace Nezha;
 
@@ -146,6 +147,241 @@ static void on_signal(int) {
     NZ_WARN("正在关闭…");
     g_running = false;
     if (g_cap) g_cap->stop();
+}
+
+static int run_cli_mode();
+
+static int run_tui_mode() {
+    // ncurses needs a real terminal — fall back to CLI if unavailable
+    const char *term = std::getenv("TERM");
+    if (!isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO) || !term || !*term) {
+        fprintf(stderr,
+                "╔══════════════════════════════════════════════════════════╗\n"
+                "║  TUI 模式需要真实终端 (ncurses)，当前非 TTY 环境。      ║\n"
+                "║  TERM=%-50s║\n"
+                "║                                                        ║\n"
+                "║  请在终端中运行:                                        ║\n"
+                "║    cd cmake-build-debug && ./NezhaGuard                 ║\n"
+                "║  或在 CLion 底部打开 Terminal 标签运行。                ║\n"
+                "╚══════════════════════════════════════════════════════════╝\n",
+                term ? term : "(unset)");
+        NZ_INFO("非终端环境 (TERM={})，回退到 CLI 模式", term ? term : "(unset)");
+        return run_cli_mode();
+    }
+
+    auto paths = resolve_app_paths();
+    ensure_dirs(paths);
+    g_paths = paths;
+
+    Log::init_default((paths.log_dir + "nezha.log").c_str(), Log::Level::Info);
+    Database::DatabaseHelper::InitializeQuarantineDatabase(paths.data_dir);
+
+    // system info
+    struct utsname uts{};
+    long ncpu = sysconf(_SC_NPROCESSORS_ONLN);
+    long page_size = sysconf(_SC_PAGESIZE);
+    long phys_pages = sysconf(_SC_PHYS_PAGES);
+    char hostname[256] = {0};
+    gethostname(hostname, sizeof(hostname));
+    std::string os_name = uname(&uts) == 0
+        ? std::format("{} {} {}", uts.sysname, uts.release, uts.machine) : "unknown";
+    std::string net_iface = get_net_interface();
+
+    NZ_INFO("NezhaGuard TUI 模式启动 — {} on {} ({} cores, {} MB)",
+            os_name, hostname, ncpu, (phys_pages * page_size) / (1024 * 1024));
+
+    Tui::TuiApp tui;
+    tui.set_system_info(os_name, ncpu, hostname, getpid(), net_iface, 8);
+
+    Core::Arena arena(128 * 1024);
+    Core::AttackDetector detector;
+    detector.load_rules((paths.rules_dir + "default.yaml").c_str());
+    g_detector = &detector;
+
+    Core::AlertManager alerter;
+    alerter.set_dedup_window(10);
+    Service::Notifier::instance().load_config_dir((paths.config_dir + "notifier").c_str());
+
+    alerter.set_callback([&](const Core::Alert &a) {
+        Service::Notifier::instance().on_alert(a);
+        Tui::TuiAlert ta;
+        ta.type = attack_type_cstr(a.type);
+        ta.ip = std::string(a.src_ip);
+        ta.count = a.count;
+        ta.score = a.score;
+
+        using namespace std::chrono;
+        auto now_ns = system_clock::now().time_since_epoch().count();
+        time_t sec = static_cast<time_t>(now_ns / 1'000'000'000);
+        auto tm = *localtime(&sec);
+        ta.time = std::format("{:02d}:{:02d}:{:02d}", tm.tm_hour, tm.tm_min, tm.tm_sec);
+
+        switch (a.level) {
+            case Severity::Critical: ta.severity = 3; break;
+            case Severity::Error:    ta.severity = 2; break;
+            case Severity::Warn:     ta.severity = 1; break;
+            default:                 ta.severity = 0; break;
+        }
+        tui.push_alert(ta);
+    });
+
+    Core::TorChecker tor_checker;
+    tor_checker.initialize();
+
+    Core::HoneypotListener honeypot;
+    const Core::HoneyPort honeypots[] = {
+        {.port = 22, .proto = PROTO_TCP, .service = "SSH"},
+        {.port = 23, .proto = PROTO_TCP, .service = "Telnet"},
+        {.port = 3306, .proto = PROTO_TCP, .service = "MySQL"},
+        {.port = 6379, .proto = PROTO_TCP, .service = "Redis"},
+        {.port = 27017, .proto = PROTO_TCP, .service = "MongoDB"},
+        {.port = 5432, .proto = PROTO_TCP, .service = "PostgreSQL"},
+        {.port = 8080, .proto = PROTO_TCP, .service = "HTTP-Alt"},
+        {.port = 8443, .proto = PROTO_TCP, .service = "HTTPS-Alt"},
+    };
+    for (auto &hp: honeypots) honeypot.add_port(hp);
+
+    honeypot.start(arena, [&](const Core::event &e) {
+        detector.analyze(e, arena, [&](const Core::Alert &a) { alerter.submit(a); });
+
+        using namespace std::chrono;
+        auto now_ns = system_clock::now().time_since_epoch().count();
+        time_t sec = static_cast<time_t>(now_ns / 1'000'000'000);
+        auto tm = *localtime(&sec);
+
+        Tui::TuiHoneyHit hh;
+        hh.time = std::format("{:02d}:{:02d}:{:02d}", tm.tm_hour, tm.tm_min, tm.tm_sec);
+        hh.src_ip = e.src.to_string();
+        hh.dport = e.dport;
+        // map known honeypot ports to service names
+        switch (e.dport) {
+            case 22:    hh.service = "SSH"; break;
+            case 23:    hh.service = "Telnet"; break;
+            case 3306:  hh.service = "MySQL"; break;
+            case 6379:  hh.service = "Redis"; break;
+            case 27017: hh.service = "MongoDB"; break;
+            case 5432:  hh.service = "PostgreSQL"; break;
+            case 8080:  hh.service = "HTTP-Alt"; break;
+            case 8443:  hh.service = "HTTPS-Alt"; break;
+            default:    hh.service = std::to_string(e.dport); break;
+        }
+        tui.push_honeypot(hh);
+    });
+
+    Core::LogWatcher log_watcher;
+    Core::ApplicationMonitor app_monitor;
+    const char *log_paths[] = {
+        "/var/log/nginx/access.log",
+        "/var/log/apache2/access.log",
+        "/var/log/auth.log",
+        "/var/log/syslog",
+    };
+    for (const char *path: log_paths)
+        log_watcher.add_source({path, EventSource::Log, 0});
+
+    log_watcher.start(arena, [&](const Core::event &e) {
+        detector.analyze(e, arena, [&](const Core::Alert &a) { alerter.submit(a); });
+    });
+
+    if constexpr (Configuration::ApplicationConstants::ShowOtherApplicationLogs) {
+        int n = app_monitor.load_from_file(paths.config_dir + "monitor_apps.conf");
+        if (n > 0) app_monitor.start();
+    }
+
+    Core::PacketCapture cap;
+    if (cap.open(net_iface, 65535, true, 1000)) {
+        cap.set_filter("tcp or udp or icmp");
+        NZ_INFO("TUI: 抓包引擎就绪 — {}", net_iface);
+    } else {
+        tui.set_status("抓包引擎启动失败 (需 root 权限)");
+    }
+
+    std::thread engine_thread([&]() {
+        std::signal(SIGINT, on_signal);
+        std::signal(SIGTERM, on_signal);
+        std::signal(SIGHUP, on_sighup);
+
+        if (cap.is_open()) {
+            cap.start([&](const std::uint8_t *raw, std::size_t len, const timeval &ts) {
+                static uint64_t pkt_count = 0;
+                static Nanos last_stats = 0;
+                ++pkt_count;
+
+                Core::event e{};
+                if (!Core::ProtocolDecoder::decode(raw, len, ts, arena, e)) return;
+                {
+                    const bool http = !e.msg.empty() && e.proto == PROTO_TCP;
+                    Core::ProtocolStats::instance().record_packet(e.proto, len, http);
+                }
+
+                if (Database::DatabaseHelper::IsIPQuarantined(e.src.to_string())) {
+                    Core::ActiveResponse::send_icmp_unreachable(e.dst.to_string(), e.src.to_string(), raw, len);
+                    return;
+                }
+
+                detector.analyze(e, arena, [&](const Core::Alert &a) { alerter.submit(a); });
+
+                static Nanos last_flush = 0;
+                if (e.ts_ns - last_flush > 30'000'000'000ULL) {
+                    alerter.flush();
+                    last_flush = e.ts_ns;
+                }
+
+                if (last_stats == 0) last_stats = e.ts_ns;
+
+                if (e.ts_ns - last_stats > 5'000'000'000ULL) {
+                    const auto ql = Database::DatabaseHelper::GetQuarantineList();
+                    auto s = Core::ProtocolStats::instance().snapshot();
+                    double elapsed = (e.ts_ns - last_stats) / 1'000'000'000.0;
+
+                    Tui::TuiStats ts;
+                    ts.total_packets = s.total_packets;
+                    ts.total_bytes = s.total_bytes;
+                    ts.tcp_pkts = s.tcp_pkts;
+                    ts.udp_pkts = s.udp_pkts;
+                    ts.icmp_pkts = s.icmp_pkts;
+                    ts.http_pkts = s.http_pkts;
+                    ts.alert_count = alerter.total_alerts();
+                    ts.quarantined = ql.size();
+                    ts.tor_nodes = tor_checker.total_nodes();
+                    ts.rule_count = detector.rule_count();
+                    ts.arena_kb = arena.bytes_used() / 1024;
+                    ts.mbps = (s.total_bytes * 8.0) / (elapsed * 1'000'000.0);
+                    ts.pps = s.total_packets / elapsed;
+                    tui.update_stats(ts);
+
+                    Core::ProtocolStats::instance().reset();
+                    pkt_count = 0;
+                    last_stats = e.ts_ns;
+                }
+            });
+        } else {
+            while (g_running) {
+                std::this_thread::sleep_for(std::chrono::seconds(1));
+                alerter.flush();
+            }
+        }
+    });
+
+    tui.run();
+
+    g_running = false;
+    honeypot.stop();
+    log_watcher.stop();
+    if constexpr (Configuration::ApplicationConstants::ShowOtherApplicationLogs)
+        app_monitor.stop();
+    if (cap.is_open()) cap.stop();
+    if (engine_thread.joinable()) engine_thread.join();
+    alerter.flush();
+    Log::Logger::instance().flush();
+
+    auto final_qlist = Database::DatabaseHelper::GetQuarantineList();
+    struct rusage ru{};
+    getrusage(RUSAGE_SELF, &ru);
+    NZ_INFO("TUI 退出 — Alerts:{} Quarantined:{} RSS:{}KB",
+            alerter.total_alerts(), final_qlist.size(), ru.ru_maxrss);
+
+    return 0;
 }
 
 static int run_cli_mode() {
@@ -740,10 +976,16 @@ int main(const int argc, char *argv[]) {
 #ifdef NEZHAGUARD_CLI_ONLY
     (void) argc;
     (void) no_gui;
-    return run_cli_mode();
+    if constexpr (Configuration::ApplicationConstants::ShowTui)
+        return run_tui_mode();
+    else
+        return run_cli_mode();
 #else
     if (no_gui) {
-        return run_cli_mode();
+        if constexpr (Configuration::ApplicationConstants::ShowTui)
+            return run_tui_mode();
+        else
+            return run_cli_mode();
     }
 
     bool show_gui = Configuration::ApplicationConstants::ShowGui;
@@ -754,6 +996,9 @@ int main(const int argc, char *argv[]) {
 
     if (show_gui) return run_gui_mode(argc, argv);
 
-    return run_cli_mode();
+    if constexpr (Configuration::ApplicationConstants::ShowTui)
+        return run_tui_mode();
+    else
+        return run_cli_mode();
 #endif
 }

@@ -1,10 +1,6 @@
 //
 // Created by 钟智强 on 2026/8/8.
 //
-// Shellcode pattern detector for binary executables (ELF, Mach-O, PE).
-// Scans for known shellcode signatures: NOP sleds, syscall sequences,
-// connect-back shellcode, bind shell, and common exploit payload patterns.
-//
 
 #ifndef NEZHAGUARD_SHELLCODE_DETECTOR_H
 #define NEZHAGUARD_SHELLCODE_DETECTOR_H

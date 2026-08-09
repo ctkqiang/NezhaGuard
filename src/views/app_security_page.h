@@ -56,7 +56,6 @@ private:
     SpinnerWidget *spinner_ = nullptr;
     QPointer<QFutureWatcher<void>> watcher_;
 
-    // cached results from each scanner
     std::vector<Nezha::Core::SbomFinding> sbom_results_;
     std::vector<Nezha::Core::ShellcodeFinding> shellcode_results_;
     std::vector<Nezha::Core::ScanResult> webshell_results_;

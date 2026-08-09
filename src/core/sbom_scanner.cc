@@ -15,10 +15,9 @@
 namespace Nezha::Core {
 namespace fs = std::filesystem;
 
-// ── embedded CVE database (curated critical C/C++ library vulnerabilities) ──
 static const CveRecord kCveDb[] = {
-    // OpenSSL
-    {.cve_id = "CVE-2022-3602", .cpe_match = "openssl:openssl:3.0",
+    {
+        .cve_id = "CVE-2022-3602", .cpe_match = "openssl:openssl:3.0",
      .description = "OpenSSL 3.0.x 缓冲区溢出 (CVE-2022-3602, CVSS 7.5)", .cvss_score = 7.5, .level = Severity::Critical},
     {.cve_id = "CVE-2022-3786", .cpe_match = "openssl:openssl:3.0",
      .description = "OpenSSL 3.0.x X.509 证书验证溢出 (CVE-2022-3786, CVSS 7.5)", .cvss_score = 7.5, .level = Severity::Critical},

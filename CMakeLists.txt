@@ -85,6 +85,8 @@ set(NEZHA_CORE_SOURCES
     src/tools/tools.h
     src/tools/installed_apps.cc
     src/tools/installed_apps.h
+    src/tui/tui_app.cc
+    src/tui/tui_app.h
     src/contants.h
 )
 
@@ -173,15 +175,24 @@ find_path(SQLITE3_INCLUDE_DIR sqlite3.h REQUIRED
 )
 target_include_directories(NezhaGuard PRIVATE ${SQLITE3_INCLUDE_DIR})
 
+# ncurses for TUI mode
+find_library(CURSES_LIB ncurses REQUIRED
+    PATHS /opt/homebrew/opt/ncurses/lib /usr/local/lib /usr/lib
+)
+find_path(CURSES_INCLUDE_DIR ncurses.h REQUIRED
+    PATHS /opt/homebrew/opt/ncurses/include /usr/local/include /usr/include
+)
+target_include_directories(NezhaGuard PRIVATE ${CURSES_INCLUDE_DIR})
+
 if(NOT CLI_ONLY)
     if(APPLE)
         find_library(USERNOTIFICATIONS_LIB UserNotifications REQUIRED)
-        target_link_libraries(NezhaGuard PRIVATE ${PCAP_LIB} Qt6::Widgets Qt6::Concurrent ${SQLITE3_LIB} ${USERNOTIFICATIONS_LIB})
+        target_link_libraries(NezhaGuard PRIVATE ${PCAP_LIB} Qt6::Widgets Qt6::Concurrent ${SQLITE3_LIB} ${USERNOTIFICATIONS_LIB} ${CURSES_LIB})
     else()
-        target_link_libraries(NezhaGuard PRIVATE ${PCAP_LIB} Qt6::Widgets Qt6::Concurrent ${SQLITE3_LIB})
+        target_link_libraries(NezhaGuard PRIVATE ${PCAP_LIB} Qt6::Widgets Qt6::Concurrent ${SQLITE3_LIB} ${CURSES_LIB})
     endif()
 else()
-    target_link_libraries(NezhaGuard PRIVATE ${PCAP_LIB} ${SQLITE3_LIB})
+    target_link_libraries(NezhaGuard PRIVATE ${PCAP_LIB} ${SQLITE3_LIB} ${CURSES_LIB})
 endif()
 
 # ============================================================

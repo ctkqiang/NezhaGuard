@@ -1,10 +1,6 @@
 //
 // Created by 钟智强 on 2026/8/8.
 //
-// Sonatype-style C/C++ application vulnerability scanner.
-// Finds SBOM (CycloneDX / SPDX) files, extracts CPE identifiers,
-// and matches against an embedded database of known critical CVEs.
-//
 
 #ifndef NEZHAGUARD_SBOM_SCANNER_H
 #define NEZHAGUARD_SBOM_SCANNER_H
