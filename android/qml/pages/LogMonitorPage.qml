@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Basic
-import "../qml" as N
+import com.nezhaguard.siem
 
 // 日志监控页面 · 实时日志流
 Page {
@@ -19,13 +19,13 @@ Page {
             id: contentColumn
             width: parent.width - 32
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: N.Theme.spacingLG
-            topPadding: N.Theme.spacingLG
+            spacing: Theme.spacingLG
+            topPadding: Theme.spacingLG
 
             // 标题
             Row {
                 width: parent.width
-                spacing: N.Theme.spacingMD
+                spacing: Theme.spacingMD
 
                 Text {
                     text: "📋"
@@ -33,41 +33,41 @@ Page {
                 }
                 Text {
                     text: "日志监控"
-                    font.pixelSize: N.Theme.fontH2
-                    font.family: N.Theme.fontFamily
+                    font.pixelSize: Theme.fontH2
+                    font.family: Theme.fontFamily
                     font.weight: Font.Bold
-                    color: N.Theme.text
+                    color: Theme.text
                 }
                 Item { width: parent.width - 200; height: 1 }
                 Text {
                     text: bridge ? bridge.totalLogs + " 条" : "0 条"
-                    font.pixelSize: N.Theme.fontSmall
-                    font.family: N.Theme.fontFamily
-                    color: N.Theme.muted
+                    font.pixelSize: Theme.fontSmall
+                    font.family: Theme.fontFamily
+                    color: Theme.muted
                 }
             }
 
             // 筛选栏
             Row {
                 width: parent.width
-                spacing: N.Theme.spacingSM
+                spacing: Theme.spacingSM
 
                 Repeater {
                     model: ["全部", "信息", "警告", "错误", "已启动"]
 
                     Rectangle {
-                        width: (parent.parent.width - N.Theme.spacingSM * 4) / 5
+                        width: (parent.parent.width - Theme.spacingSM * 4) / 5
                         height: 36
-                        radius: N.Theme.radiusPill
-                        color: filterBtn.hovered ? N.Theme.cardHover : N.Theme.card
-                        border.color: N.Theme.border
+                        radius: Theme.radiusPill
+                        color: filterBtn.hovered ? Theme.cardHover : Theme.card
+                        border.color: Theme.border
 
                         Text {
                             anchors.centerIn: parent
                             text: modelData
-                            font.pixelSize: N.Theme.fontSmall
-                            font.family: N.Theme.fontFamily
-                            color: N.Theme.text
+                            font.pixelSize: Theme.fontSmall
+                            font.family: Theme.fontFamily
+                            color: Theme.text
                         }
 
                         MouseArea {
@@ -90,22 +90,22 @@ Page {
                 Rectangle {
                     width: parent.width
                     height: 56
-                    radius: N.Theme.radiusSM
-                    color: N.Theme.card
-                    border.color: N.Theme.border
+                    radius: Theme.radiusSM
+                    color: Theme.card
+                    border.color: Theme.border
                     border.width: 1
 
                     Row {
                         anchors.fill: parent
-                        anchors.margins: N.Theme.spacingMD
-                        spacing: N.Theme.spacingMD
+                        anchors.margins: Theme.spacingMD
+                        spacing: Theme.spacingMD
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: modelData.timestamp || ""
                             font.pixelSize: 10
-                            font.family: N.Theme.fontMono
-                            color: N.Theme.muted
+                            font.family: Theme.fontMono
+                            color: Theme.muted
                             width: 56
                         }
 
@@ -114,10 +114,10 @@ Page {
                             width: 6; height: 6; radius: 3
                             color: {
                                 switch (modelData.level) {
-                                    case "错误": return N.Theme.coral
-                                    case "警告": return N.Theme.warnColor
-                                    case "已启动": return N.Theme.mint
-                                    default: return N.Theme.sky
+                                    case "错误": return Theme.coral
+                                    case "警告": return Theme.warnColor
+                                    case "已启动": return Theme.mint
+                                    default: return Theme.sky
                                 }
                             }
                         }
@@ -129,13 +129,13 @@ Page {
 
                             Text {
                                 text: modelData.message || ""
-                                font.pixelSize: N.Theme.fontBody
-                                font.family: N.Theme.fontFamily
+                                font.pixelSize: Theme.fontBody
+                                font.family: Theme.fontFamily
                                 color: {
                                     switch (modelData.level) {
-                                        case "错误": return N.Theme.coral
-                                        case "已启动": return N.Theme.mint
-                                        default: return N.Theme.text
+                                        case "错误": return Theme.coral
+                                        case "已启动": return Theme.mint
+                                        default: return Theme.text
                                     }
                                 }
                                 elide: Text.ElideRight
@@ -146,14 +146,14 @@ Page {
                             Text {
                                 text: modelData.source || ""
                                 font.pixelSize: 10
-                                font.family: N.Theme.fontFamily
-                                color: N.Theme.muted
+                                font.family: Theme.fontFamily
+                                color: Theme.muted
                             }
                         }
 
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
-                            width: 48; height: 20; radius: N.Theme.radiusPill
+                            width: 48; height: 20; radius: Theme.radiusPill
                             color: {
                                 switch (modelData.level) {
                                     case "错误": return Qt.rgba(0.94, 0.31, 0.41, 0.15)
@@ -167,14 +167,14 @@ Page {
                                 anchors.centerIn: parent
                                 text: modelData.level || "信息"
                                 font.pixelSize: 10
-                                font.family: N.Theme.fontFamily
+                                font.family: Theme.fontFamily
                                 font.weight: Font.Medium
                                 color: {
                                     switch (modelData.level) {
-                                        case "错误": return N.Theme.coral
-                                        case "警告": return N.Theme.warnColor
-                                        case "已启动": return N.Theme.mint
-                                        default: return N.Theme.sky
+                                        case "错误": return Theme.coral
+                                        case "警告": return Theme.warnColor
+                                        case "已启动": return Theme.mint
+                                        default: return Theme.sky
                                     }
                                 }
                             }

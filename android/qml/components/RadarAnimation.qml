@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Basic
-import "../qml" as N
+import com.nezhaguard.siem
 
 // 雷达扫描动画 · 移动端适配版
 Rectangle {
@@ -76,7 +76,7 @@ Rectangle {
         width: 8
         height: 8
         radius: 4
-        color: N.Theme.strawberry
+        color: Theme.strawberry
 
         SequentialAnimation on scale {
             loops: Animation.Infinite
@@ -91,9 +91,9 @@ Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottomMargin: 12
         text: "设备: " + radar.deviceCount + " · 在线"
-        font.pixelSize: N.Theme.fontSmall
-        font.family: N.Theme.fontFamily
-        color: N.Theme.muted
+        font.pixelSize: Theme.fontSmall
+        font.family: Theme.fontFamily
+        color: Theme.muted
     }
 
     // 扫描旋转动画

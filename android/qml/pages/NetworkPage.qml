@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Basic
-import "../qml" as N
+import com.nezhaguard.siem
 
 // 网络信息页面 · 协议统计 + 流量端点
 Page {
@@ -19,35 +19,35 @@ Page {
             id: contentColumn
             width: parent.width - 32
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: N.Theme.spacingLG
-            topPadding: N.Theme.spacingLG
+            spacing: Theme.spacingLG
+            topPadding: Theme.spacingLG
 
             Row {
                 width: parent.width
-                spacing: N.Theme.spacingMD
+                spacing: Theme.spacingMD
 
                 Text { text: "🌐"; font.pixelSize: 24 }
                 Text {
                     text: "网络信息"
-                    font.pixelSize: N.Theme.fontH2
-                    font.family: N.Theme.fontFamily
+                    font.pixelSize: Theme.fontH2
+                    font.family: Theme.fontFamily
                     font.weight: Font.Bold
-                    color: N.Theme.text
+                    color: Theme.text
                 }
             }
 
             // 协议统计卡片
             Text {
                 text: "协议统计"
-                font.pixelSize: N.Theme.fontH3
-                font.family: N.Theme.fontFamily
+                font.pixelSize: Theme.fontH3
+                font.family: Theme.fontFamily
                 font.weight: Font.Bold
-                color: N.Theme.text
+                color: Theme.text
             }
 
             Column {
                 width: parent.width
-                spacing: N.Theme.spacingSM
+                spacing: Theme.spacingSM
 
                 Repeater {
                     model: {
@@ -64,25 +64,25 @@ Page {
                     Rectangle {
                         width: parent.width
                         height: 52
-                        radius: N.Theme.radiusMD
-                        color: N.Theme.card
-                        border.color: N.Theme.border; border.width: 1
+                        radius: Theme.radiusMD
+                        color: Theme.card
+                        border.color: Theme.border; border.width: 1
 
                         Row {
                             anchors.fill: parent
-                            anchors.margins: N.Theme.spacingMD
-                            spacing: N.Theme.spacingMD
+                            anchors.margins: Theme.spacingMD
+                            spacing: Theme.spacingMD
 
                             Rectangle {
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: 8; height: 8; radius: 4
                                 color: {
                                     switch (modelData.protocol) {
-                                        case "TCP": return N.Theme.strawberry
-                                        case "UDP": return N.Theme.lilac
-                                        case "ICMP": return N.Theme.peachy
-                                        case "HTTP": return N.Theme.sky
-                                        default: return N.Theme.mint
+                                        case "TCP": return Theme.strawberry
+                                        case "UDP": return Theme.lilac
+                                        case "ICMP": return Theme.peachy
+                                        case "HTTP": return Theme.sky
+                                        default: return Theme.mint
                                     }
                                 }
                             }
@@ -90,10 +90,10 @@ Page {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.protocol
-                                font.pixelSize: N.Theme.fontBody
-                                font.family: N.Theme.fontMono
+                                font.pixelSize: Theme.fontBody
+                                font.family: Theme.fontMono
                                 font.weight: Font.Bold
-                                color: N.Theme.text
+                                color: Theme.text
                                 width: 60
                             }
 
@@ -102,18 +102,18 @@ Page {
                                 width: parent.parent.width - 150
                                 height: 6
                                 radius: 3
-                                color: N.Theme.border
+                                color: Theme.border
 
                                 Rectangle {
                                     height: 6
                                     radius: 3
                                     color: {
                                         switch (modelData.protocol) {
-                                            case "TCP": return N.Theme.strawberry
-                                            case "UDP": return N.Theme.lilac
-                                            case "ICMP": return N.Theme.peachy
-                                            case "HTTP": return N.Theme.sky
-                                            default: return N.Theme.mint
+                                            case "TCP": return Theme.strawberry
+                                            case "UDP": return Theme.lilac
+                                            case "ICMP": return Theme.peachy
+                                            case "HTTP": return Theme.sky
+                                            default: return Theme.mint
                                         }
                                     }
                                     width: {
@@ -129,10 +129,10 @@ Page {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: (modelData.count || 0).toLocaleString()
-                                font.pixelSize: N.Theme.fontBody
-                                font.family: N.Theme.fontMono
+                                font.pixelSize: Theme.fontBody
+                                font.family: Theme.fontMono
                                 font.weight: Font.Bold
-                                color: N.Theme.text
+                                color: Theme.text
                                 width: 60
                                 horizontalAlignment: Text.AlignRight
                             }
@@ -144,22 +144,22 @@ Page {
             // 设备信息
             Text {
                 text: "设备网络"
-                font.pixelSize: N.Theme.fontH3
-                font.family: N.Theme.fontFamily
+                font.pixelSize: Theme.fontH3
+                font.family: Theme.fontFamily
                 font.weight: Font.Bold
-                color: N.Theme.text
+                color: Theme.text
             }
 
             Rectangle {
                 width: parent.width
                 height: 80
-                radius: N.Theme.radiusLG
-                color: N.Theme.card
-                border.color: N.Theme.border; border.width: 1
+                radius: Theme.radiusLG
+                color: Theme.card
+                border.color: Theme.border; border.width: 1
 
                 Row {
                     anchors.centerIn: parent
-                    spacing: N.Theme.spacingXXL
+                    spacing: Theme.spacingXXL
 
                     Column {
                         spacing: 4
@@ -167,20 +167,20 @@ Page {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: "主机名"
                             font.pixelSize: 10
-                            font.family: N.Theme.fontFamily
-                            color: N.Theme.muted
+                            font.family: Theme.fontFamily
+                            color: Theme.muted
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: bridge ? bridge.deviceName : "--"
-                            font.pixelSize: N.Theme.fontBody
-                            font.family: N.Theme.fontFamily
+                            font.pixelSize: Theme.fontBody
+                            font.family: Theme.fontFamily
                             font.weight: Font.Medium
-                            color: N.Theme.text
+                            color: Theme.text
                         }
                     }
 
-                    Rectangle { width: 1; height: 36; color: N.Theme.border }
+                    Rectangle { width: 1; height: 36; color: Theme.border }
 
                     Column {
                         spacing: 4
@@ -188,16 +188,16 @@ Page {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: "局域网 IP"
                             font.pixelSize: 10
-                            font.family: N.Theme.fontFamily
-                            color: N.Theme.muted
+                            font.family: Theme.fontFamily
+                            color: Theme.muted
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: bridge ? bridge.deviceIp : "--"
-                            font.pixelSize: N.Theme.fontBody
-                            font.family: N.Theme.fontMono
+                            font.pixelSize: Theme.fontBody
+                            font.family: Theme.fontMono
                             font.weight: Font.Medium
-                            color: N.Theme.sky
+                            color: Theme.sky
                         }
                     }
                 }
@@ -205,16 +205,16 @@ Page {
 
             // 刷新按钮
             Rectangle {
-                width: parent.width; height: 48; radius: N.Theme.radiusMD
-                color: N.Theme.card
-                border.color: N.Theme.strawberry; border.width: 1
+                width: parent.width; height: 48; radius: Theme.radiusMD
+                color: Theme.card
+                border.color: Theme.strawberry; border.width: 1
 
                 Text {
                     anchors.centerIn: parent
                     text: "刷新网络信息"
-                    font.pixelSize: N.Theme.fontBody
-                    font.family: N.Theme.fontFamily
-                    color: N.Theme.strawberry
+                    font.pixelSize: Theme.fontBody
+                    font.family: Theme.fontFamily
+                    color: Theme.strawberry
                 }
 
                 MouseArea {

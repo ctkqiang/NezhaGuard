@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 # ── 项目名与主项目不同，避免 target 冲突 ──────────────────────────────────────
-project(NezhaGuardAndroid VERSION 0.0.1 LANGUAGES CXX)
+project(NezhaGuardAndroid VERSION 0.0.1 LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -28,6 +28,8 @@ set(NEZHA_ANDROID_SOURCES
     ${ANDROID_DIR}/main.cc
     ${ANDROID_DIR}/src/android_bridge.cc
     ${ANDROID_DIR}/src/android_bridge.h
+    ${ANDROID_DIR}/src/sqlite3.c
+    ${ANDROID_DIR}/src/sqlite3.h
 )
 
 # ── 复用主项目 core 模块 (排除 capture.cc/pcap 依赖) ────────────────────────
@@ -54,10 +56,7 @@ set(NEZHA_CORE_SHARED
     ${NEZHA_ROOT}/src/core/ipcn.h
     ${NEZHA_ROOT}/src/core/log_watcher.cc
     ${NEZHA_ROOT}/src/core/log_watcher.h
-    ${NEZHA_ROOT}/src/core/net_util.cc
-    ${NEZHA_ROOT}/src/core/net_util.h
-    ${NEZHA_ROOT}/src/core/protocol_stats.cc
-    ${NEZHA_ROOT}/src/core/protocol_stats.h
+    # net_util.cc 含 macOS sysctl/getifaddrs, Android 用 Qt QNetworkInterface 替代
     ${NEZHA_ROOT}/src/core/rule_loader.cc
     ${NEZHA_ROOT}/src/core/rule_loader.h
     ${NEZHA_ROOT}/src/core/sbom_scanner.cc
@@ -74,6 +73,7 @@ set(NEZHA_CORE_SHARED
     ${NEZHA_ROOT}/src/utilities/logger.h
     ${NEZHA_ROOT}/src/service/notifier.cc
     ${NEZHA_ROOT}/src/service/notifier.h
+    ${NEZHA_ROOT}/src/service/database_helper.cc
     ${NEZHA_ROOT}/src/service/database_helper.h
     ${NEZHA_ROOT}/src/tools/exec.h
     ${NEZHA_ROOT}/src/tools/netstat.h
@@ -107,7 +107,7 @@ qt_add_qml_module(appNezhaGuard
 )
 
 # ── 可执行文件 ───────────────────────────────────────────────────────────────
-qt_add_executable(NezhaGuardAndroid
+qt_add_executable(NezhaGuardAndroid MANUAL_FINALIZATION
     ${NEZHA_ANDROID_SOURCES}
     ${NEZHA_CORE_SHARED}
 )

@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/com/nezhaguard/siem">
+    <file alias="qmldir">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/cmake-build-buildandroidapk/qmldir</file>
+  </qresource>
+</RCC>
+

@@ -1,0 +1,21 @@
+<RCC>
+  <qresource prefix="/com/nezhaguard/siem/">
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/Main.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/Main.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/Theme.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/Theme.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/DashboardPage.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/DashboardPage.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/LogMonitorPage.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/LogMonitorPage.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/AlertPage.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/AlertPage.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/HoneypotPage.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/HoneypotPage.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/NetworkPage.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/NetworkPage.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/AppSecurityPage.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/AppSecurityPage.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/ToolsPage.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/ToolsPage.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/SettingsPage.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/SettingsPage.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/StatCard.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/StatCard.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/AlertItem.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/AlertItem.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/SeverityBadge.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/SeverityBadge.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/RadarAnimation.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/RadarAnimation.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/SpinnerWidget.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/SpinnerWidget.qml</file>
+    <file alias="/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/BottomNavBar.qml">/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/BottomNavBar.qml</file>
+  </qresource>
+</RCC>
+

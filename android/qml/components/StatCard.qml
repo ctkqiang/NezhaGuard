@@ -1,14 +1,14 @@
 import QtQuick
 import QtQuick.Controls.Basic
-import "../qml" as N
+import com.nezhaguard.siem
 
 // 统计卡片 · 草莓奶霜风格 · 左侧彩色边框
 Rectangle {
     id: card
     width: parent.width
     height: 80
-    radius: N.Theme.radiusLG
-    color: N.Theme.card
+    radius: Theme.radiusLG
+    color: Theme.card
 
     // 左侧彩色边框
     Rectangle {
@@ -24,9 +24,9 @@ Rectangle {
     // 边框
     Rectangle {
         anchors.fill: parent
-        radius: N.Theme.radiusLG
+        radius: Theme.radiusLG
         color: "transparent"
-        border.color: N.Theme.border
+        border.color: Theme.border
         border.width: 1
     }
 
@@ -42,13 +42,13 @@ Rectangle {
 
     property string title: ""
     property int value: 0
-    property color borderColor: N.Theme.strawberry
+    property color borderColor: Theme.strawberry
     property string icon: ""
 
     MouseArea {
         anchors.fill: parent
         onClicked: {
-            card.color = N.Theme.cardHover
+            card.color = Theme.cardHover
             hoverTimer.restart()
         }
     }
@@ -56,14 +56,14 @@ Rectangle {
     Timer {
         id: hoverTimer
         interval: 300
-        onTriggered: card.color = N.Theme.card
+        onTriggered: card.color = Theme.card
     }
 
     Row {
         anchors.fill: parent
-        anchors.leftMargin: N.Theme.spacingLG
-        anchors.rightMargin: N.Theme.spacingLG
-        spacing: N.Theme.spacingMD
+        anchors.leftMargin: Theme.spacingLG
+        anchors.rightMargin: Theme.spacingLG
+        spacing: Theme.spacingMD
 
         Column {
             anchors.verticalCenter: parent.verticalCenter
@@ -71,21 +71,21 @@ Rectangle {
 
             Text {
                 text: card.title
-                font.pixelSize: N.Theme.fontSmall
-                font.family: N.Theme.fontFamily
-                color: N.Theme.muted
+                font.pixelSize: Theme.fontSmall
+                font.family: Theme.fontFamily
+                color: Theme.muted
                 elide: Text.ElideRight
             }
 
             Text {
                 text: card.value.toLocaleString()
-                font.pixelSize: N.Theme.fontH1
-                font.family: N.Theme.fontFamily
+                font.pixelSize: Theme.fontH1
+                font.family: Theme.fontFamily
                 font.weight: Font.Bold
-                color: N.Theme.text
+                color: Theme.text
 
                 NumberAnimation on opacity {
-                    from: 0; to: 1; duration: N.Theme.animNormal
+                    from: 0; to: 1; duration: Theme.animNormal
                     running: true
                 }
             }

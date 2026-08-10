@@ -11,12 +11,14 @@ namespace Nezha::Core {
         std::vector<std::string> devs;
         pcap_if_t *alldevs = nullptr;
         char err[PCAP_ERRBUF_SIZE]{};
+
         if (pcap_findalldevs(&alldevs, err) == 0) {
             for (pcap_if_t *d = alldevs; d; d = d->next) {
                 if (d->name) devs.emplace_back(d->name);
             }
             pcap_freealldevs(alldevs);
         }
+
         return devs;
     }
 

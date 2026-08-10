@@ -1,10 +1,8 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
-#include <QIcon>
-#include <QFont>
 #include <QQuickStyle>
-#include <QFontDatabase>
+#include <QTimer>
 
 #include "src/android_bridge.h"
 
@@ -18,16 +16,15 @@ int main(int argc, char* argv[]) {
     app.setOrganizationName("NezhaGuard");
     app.setOrganizationDomain("com.nezhaguard.siem");
 
-    // ── Qt Quick 控件样式 ──
     QQuickStyle::setStyle("Basic");
-
-    // ── 注册 C++ 桥接到 QML ──
-    qmlRegisterType<AndroidBridge>("com.nezhaguard.siem", 1, 0, "AndroidBridge");
 
     AndroidBridge bridge;
 
     QQmlApplicationEngine engine;
-    engine.rootContext()->setContextProperty("Bridge", &bridge);
+
+    // 注册 Bridge 为上下文属性 (QML 中通过 bridge 访问)
+    engine.rootContext()->setContextProperty("bridge",
+        QVariant::fromValue(static_cast<QObject*>(&bridge)));
 
     const QUrl url("qrc:/com/nezhaguard/siem/qml/Main.qml");
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
@@ -35,8 +32,8 @@ int main(int argc, char* argv[]) {
 
     engine.load(url);
 
-    // ── 自动启动监控 ──
-    bridge.startMonitoring();
+    // 延迟启动监控，等 QML 完全加载后再启动
+    QTimer::singleShot(500, &bridge, &AndroidBridge::startMonitoring);
 
     return app.exec();
 }

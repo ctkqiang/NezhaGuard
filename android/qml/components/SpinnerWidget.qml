@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Basic
-import "../qml" as N
+import com.nezhaguard.siem
 
 // 草莓色 12 段加载指示器 · 移动端适配
 Rectangle {

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Basic
-import "../qml" as N
+import com.nezhaguard.siem
 
 // 设置页面 · 引擎控制 + 主题 + 通知配置
 Page {
@@ -20,51 +20,51 @@ Page {
             id: contentColumn
             width: parent.width - 32
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: N.Theme.spacingLG
-            topPadding: N.Theme.spacingLG
+            spacing: Theme.spacingLG
+            topPadding: Theme.spacingLG
 
             Row {
                 width: parent.width
-                spacing: N.Theme.spacingMD
+                spacing: Theme.spacingMD
 
                 Text { text: "⚙️"; font.pixelSize: 24 }
                 Text {
                     text: "系统设置"
-                    font.pixelSize: N.Theme.fontH2
-                    font.family: N.Theme.fontFamily
+                    font.pixelSize: Theme.fontH2
+                    font.family: Theme.fontFamily
                     font.weight: Font.Bold
-                    color: N.Theme.text
+                    color: Theme.text
                 }
             }
 
             // 引擎控制
             Text {
                 text: "引擎控制"
-                font.pixelSize: N.Theme.fontH3
-                font.family: N.Theme.fontFamily
+                font.pixelSize: Theme.fontH3
+                font.family: Theme.fontFamily
                 font.weight: Font.Bold
-                color: N.Theme.text
+                color: Theme.text
             }
 
             Grid {
                 width: parent.width
                 columns: 2
-                spacing: N.Theme.spacingSM
+                spacing: Theme.spacingSM
 
                 Rectangle {
-                    width: (parent.width - N.Theme.spacingSM) / 2
+                    width: (parent.width - Theme.spacingSM) / 2
                     height: 52
-                    radius: N.Theme.radiusMD
-                    color: N.Theme.matcha
+                    radius: Theme.radiusMD
+                    color: Theme.matcha
 
                     Row {
                         anchors.centerIn: parent
-                        spacing: N.Theme.spacingSM
+                        spacing: Theme.spacingSM
                         Text { text: "▶️"; font.pixelSize: 16 }
                         Text {
                             text: "启动引擎"
-                            font.pixelSize: N.Theme.fontBody
-                            font.family: N.Theme.fontFamily
+                            font.pixelSize: Theme.fontBody
+                            font.family: Theme.fontFamily
                             font.weight: Font.Bold
                             color: "#FFFFFF"
                         }
@@ -77,19 +77,19 @@ Page {
                 }
 
                 Rectangle {
-                    width: (parent.width - N.Theme.spacingSM) / 2
+                    width: (parent.width - Theme.spacingSM) / 2
                     height: 52
-                    radius: N.Theme.radiusMD
-                    color: N.Theme.coral
+                    radius: Theme.radiusMD
+                    color: Theme.coral
 
                     Row {
                         anchors.centerIn: parent
-                        spacing: N.Theme.spacingSM
+                        spacing: Theme.spacingSM
                         Text { text: "⏹️"; font.pixelSize: 16 }
                         Text {
                             text: "停止引擎"
-                            font.pixelSize: N.Theme.fontBody
-                            font.family: N.Theme.fontFamily
+                            font.pixelSize: Theme.fontBody
+                            font.family: Theme.fontFamily
                             font.weight: Font.Bold
                             color: "#FFFFFF"
                         }
@@ -105,15 +105,15 @@ Page {
             // 主题选择
             Text {
                 text: "主题偏好"
-                font.pixelSize: N.Theme.fontH3
-                font.family: N.Theme.fontFamily
+                font.pixelSize: Theme.fontH3
+                font.family: Theme.fontFamily
                 font.weight: Font.Bold
-                color: N.Theme.text
+                color: Theme.text
             }
 
             Row {
                 width: parent.width
-                spacing: N.Theme.spacingSM
+                spacing: Theme.spacingSM
 
                 Repeater {
                     model: [
@@ -123,24 +123,24 @@ Page {
                     ]
 
                     Rectangle {
-                        width: (parent.parent.width - N.Theme.spacingSM * 2) / 3
+                        width: (parent.parent.width - Theme.spacingSM * 2) / 3
                         height: 44
-                        radius: N.Theme.radiusPill
+                        radius: Theme.radiusPill
                         color: settingsPage.selectedTheme === modelData.key
-                               ? N.Theme.selected : N.Theme.card
+                               ? Theme.selected : Theme.card
                         border.color: settingsPage.selectedTheme === modelData.key
-                                      ? N.Theme.strawberry : N.Theme.border
+                                      ? Theme.strawberry : Theme.border
                         border.width: settingsPage.selectedTheme === modelData.key ? 2 : 1
 
                         Text {
                             anchors.centerIn: parent
                             text: modelData.label
-                            font.pixelSize: N.Theme.fontBody
-                            font.family: N.Theme.fontFamily
+                            font.pixelSize: Theme.fontBody
+                            font.family: Theme.fontFamily
                             font.weight: settingsPage.selectedTheme === modelData.key
                                          ? Font.Bold : Font.Normal
                             color: settingsPage.selectedTheme === modelData.key
-                                   ? N.Theme.strawberry : N.Theme.text
+                                   ? Theme.strawberry : Theme.text
                         }
 
                         MouseArea {
@@ -157,10 +157,10 @@ Page {
             // 通知设置
             Text {
                 text: "通知渠道"
-                font.pixelSize: N.Theme.fontH3
-                font.family: N.Theme.fontFamily
+                font.pixelSize: Theme.fontH3
+                font.family: Theme.fontFamily
                 font.weight: Font.Bold
-                color: N.Theme.text
+                color: Theme.text
             }
 
             Repeater {
@@ -178,14 +178,14 @@ Page {
                 Rectangle {
                     width: parent.width
                     height: 56
-                    radius: N.Theme.radiusMD
-                    color: N.Theme.card
-                    border.color: N.Theme.border; border.width: 1
+                    radius: Theme.radiusMD
+                    color: Theme.card
+                    border.color: Theme.border; border.width: 1
 
                     Row {
                         anchors.fill: parent
-                        anchors.margins: N.Theme.spacingMD
-                        spacing: N.Theme.spacingMD
+                        anchors.margins: Theme.spacingMD
+                        spacing: Theme.spacingMD
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
@@ -200,16 +200,16 @@ Page {
 
                             Text {
                                 text: modelData.name
-                                font.pixelSize: N.Theme.fontBody
-                                font.family: N.Theme.fontFamily
+                                font.pixelSize: Theme.fontBody
+                                font.family: Theme.fontFamily
                                 font.weight: Font.Medium
-                                color: N.Theme.text
+                                color: Theme.text
                             }
                             Text {
                                 text: modelData.desc
                                 font.pixelSize: 10
-                                font.family: N.Theme.fontFamily
-                                color: N.Theme.muted
+                                font.family: Theme.fontFamily
+                                color: Theme.muted
                             }
                         }
 
@@ -224,49 +224,49 @@ Page {
             // 关于信息
             Text {
                 text: "关于"
-                font.pixelSize: N.Theme.fontH3
-                font.family: N.Theme.fontFamily
+                font.pixelSize: Theme.fontH3
+                font.family: Theme.fontFamily
                 font.weight: Font.Bold
-                color: N.Theme.text
+                color: Theme.text
             }
 
             Rectangle {
-                width: parent.width; height: 140; radius: N.Theme.radiusLG
-                color: N.Theme.card
-                border.color: N.Theme.border; border.width: 1
+                width: parent.width; height: 140; radius: Theme.radiusLG
+                color: Theme.card
+                border.color: Theme.border; border.width: 1
 
                 Column {
                     anchors.centerIn: parent
-                    spacing: N.Theme.spacingSM
+                    spacing: Theme.spacingSM
 
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: "哪吒网络安全 SIEM"
-                        font.pixelSize: N.Theme.fontH3
-                        font.family: N.Theme.fontFamily
+                        font.pixelSize: Theme.fontH3
+                        font.family: Theme.fontFamily
                         font.weight: Font.Bold
-                        color: N.Theme.strawberry
+                        color: Theme.strawberry
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: bridge ? bridge.appVersion : "v0.0.1"
-                        font.pixelSize: N.Theme.fontBody
-                        font.family: N.Theme.fontMono
-                        color: N.Theme.muted
+                        font.pixelSize: Theme.fontBody
+                        font.family: Theme.fontMono
+                        color: Theme.muted
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: "Qt for Android · C++26"
-                        font.pixelSize: N.Theme.fontSmall
-                        font.family: N.Theme.fontFamily
-                        color: N.Theme.muted
+                        font.pixelSize: Theme.fontSmall
+                        font.family: Theme.fontFamily
+                        color: Theme.muted
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: "© 2026 钟智强 · 哪吒网络安全"
                         font.pixelSize: 10
-                        font.family: N.Theme.fontFamily
-                        color: N.Theme.muted
+                        font.family: Theme.fontFamily
+                        color: Theme.muted
                     }
                 }
             }

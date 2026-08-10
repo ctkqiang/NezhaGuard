@@ -1,12 +1,12 @@
 import QtQuick
 import QtQuick.Controls.Basic
-import "../qml" as N
+import com.nezhaguard.siem
 
 // 底部导航栏 · 5 项 · 草莓粉选中态
 Rectangle {
     id: navBar
-    height: N.Theme.navHeight
-    color: N.Theme.sheet
+    height: Theme.navHeight
+    color: Theme.sheet
 
     property int currentIndex: 0
     signal tabSelected(int index)
@@ -15,13 +15,13 @@ Rectangle {
         anchors.top: parent.top
         width: parent.width
         height: 1
-        color: N.Theme.border
+        color: Theme.border
     }
 
     Row {
         anchors.fill: parent
-        anchors.leftMargin: N.Theme.spacingXS
-        anchors.rightMargin: N.Theme.spacingXS
+        anchors.leftMargin: Theme.spacingXS
+        anchors.rightMargin: Theme.spacingXS
 
         Repeater {
             model: [
@@ -51,8 +51,8 @@ Rectangle {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: modelData.name
                         font.pixelSize: 10
-                        font.family: N.Theme.fontFamily
-                        color: modelData.idx === navBar.currentIndex ? N.Theme.strawberry : N.Theme.muted
+                        font.family: Theme.fontFamily
+                        color: modelData.idx === navBar.currentIndex ? Theme.strawberry : Theme.muted
                         font.weight: modelData.idx === navBar.currentIndex ? Font.Bold : Font.Normal
                     }
 
@@ -61,7 +61,7 @@ Rectangle {
                         width: modelData.idx === navBar.currentIndex ? 20 : 0
                         height: 3
                         radius: 2
-                        color: N.Theme.strawberry
+                        color: Theme.strawberry
                         Behavior on width { NumberAnimation { duration: 200 } }
                     }
                 }

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
-import "qml" as N
+import com.nezhaguard.siem
 
 // 哪吒网络安全 · Android 主界面
 ApplicationWindow {
@@ -11,7 +11,7 @@ ApplicationWindow {
     height: 915
 
     // ── 草莓奶霜深色背景 ──
-    color: N.Theme.bg
+    color: Theme.bg
 
     // ── 顶部状态栏 ──
     Rectangle {
@@ -19,8 +19,8 @@ ApplicationWindow {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        height: N.Theme.statusBarHeight + 48
-        color: N.Theme.sheet
+        height: Theme.statusBarHeight + 48
+        color: Theme.sheet
         z: 10
 
         // 品牌横幅
@@ -28,17 +28,17 @@ ApplicationWindow {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.margins: N.Theme.spacingMD
-            spacing: N.Theme.spacingSM
+            anchors.margins: Theme.spacingMD
+            spacing: Theme.spacingSM
 
             Rectangle {
-                width: 32; height: 32; radius: N.Theme.radiusSM
-                color: N.Theme.strawberry
+                width: 32; height: 32; radius: Theme.radiusSM
+                color: Theme.strawberry
                 Text {
                     anchors.centerIn: parent
                     text: "NZ"
                     font.pixelSize: 14; font.weight: Font.Bold
-                    font.family: N.Theme.fontFamily; color: "#FFFFFF"
+                    font.family: Theme.fontFamily; color: "#FFFFFF"
                 }
             }
 
@@ -54,10 +54,10 @@ ApplicationWindow {
                         default: return "哪吒网络安全"
                     }
                 }
-                font.pixelSize: N.Theme.fontH3
-                font.family: N.Theme.fontFamily
+                font.pixelSize: Theme.fontH3
+                font.family: Theme.fontFamily
                 font.weight: Font.Bold
-                color: N.Theme.text
+                color: Theme.text
             }
 
             Item { width: parent.width - 180; height: 1 }
@@ -66,7 +66,7 @@ ApplicationWindow {
             Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 8; height: 8; radius: 4
-                color: N.Theme.matcha
+                color: Theme.matcha
                 SequentialAnimation on scale {
                     loops: Animation.Infinite
                     NumberAnimation { from: 1.0; to: 1.4; duration: 1200 }
@@ -142,7 +142,7 @@ ApplicationWindow {
         id: pageIndicator
         anchors.bottom: bottomNav.top
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottomMargin: N.Theme.spacingSM
+        anchors.bottomMargin: Theme.spacingSM
         count: 5
         currentIndex: stackView.currentIndex
         interactive: true
@@ -156,7 +156,7 @@ ApplicationWindow {
         anchors.left: parent.left
         anchors.right: parent.right
         currentIndex: 0
-        height: N.Theme.navHeight
+        height: Theme.navHeight
 
         onTabSelected: function(index) {
             stackView.currentIndex = index
@@ -168,12 +168,12 @@ ApplicationWindow {
         id: toast
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: bottomNav.top
-        anchors.bottomMargin: N.Theme.spacingMD
+        anchors.bottomMargin: Theme.spacingMD
         width: toastText.contentWidth + 48
         height: 40
-        radius: N.Theme.radiusPill
-        color: N.Theme.cardHover
-        border.color: N.Theme.strawberry
+        radius: Theme.radiusPill
+        color: Theme.cardHover
+        border.color: Theme.strawberry
         border.width: 1
         opacity: 0
         z: 100
@@ -182,9 +182,9 @@ ApplicationWindow {
             id: toastText
             anchors.centerIn: parent
             text: ""
-            font.pixelSize: N.Theme.fontBody
-            font.family: N.Theme.fontFamily
-            color: N.Theme.text
+            font.pixelSize: Theme.fontBody
+            font.family: Theme.fontFamily
+            color: Theme.text
         }
 
         SequentialAnimation {

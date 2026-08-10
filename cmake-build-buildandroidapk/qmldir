@@ -1,0 +1,23 @@
+module com.nezhaguard.siem
+linktarget appNezhaGuardplugin
+optional plugin qml_com_nezhaguard_siem_appNezhaGuardplugin
+classname com_nezhaguard_siemPlugin
+typeinfo appNezhaGuard.qmltypes
+prefer :/com/nezhaguard/siem/
+Main 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/Main.qml
+Theme 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/Theme.qml
+DashboardPage 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/DashboardPage.qml
+LogMonitorPage 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/LogMonitorPage.qml
+AlertPage 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/AlertPage.qml
+HoneypotPage 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/HoneypotPage.qml
+NetworkPage 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/NetworkPage.qml
+AppSecurityPage 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/AppSecurityPage.qml
+ToolsPage 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/ToolsPage.qml
+SettingsPage 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/pages/SettingsPage.qml
+StatCard 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/StatCard.qml
+AlertItem 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/AlertItem.qml
+SeverityBadge 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/SeverityBadge.qml
+RadarAnimation 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/RadarAnimation.qml
+SpinnerWidget 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/SpinnerWidget.qml
+BottomNavBar 1.0 /Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/qml/components/BottomNavBar.qml
+

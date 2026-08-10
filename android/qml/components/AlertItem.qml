@@ -1,13 +1,13 @@
 import QtQuick
-import "../qml" as N
+import com.nezhaguard.siem
 
 // 告警列表项
 Rectangle {
     id: itemRoot
     width: parent.width
     height: 64
-    radius: N.Theme.radiusMD
-    color: mouseArea.containsMouse ? N.Theme.cardHover : N.Theme.card
+    radius: Theme.radiusMD
+    color: mouseArea.containsMouse ? Theme.cardHover : Theme.card
 
     property string timestamp: ""
     property string message: ""
@@ -17,9 +17,9 @@ Rectangle {
 
     Rectangle {
         anchors.fill: parent
-        radius: N.Theme.radiusMD
+        radius: Theme.radiusMD
         color: "transparent"
-        border.color: N.Theme.border
+        border.color: Theme.border
         border.width: 1
     }
 
@@ -33,18 +33,18 @@ Rectangle {
         radius: 2
         color: {
             switch (itemRoot.severity) {
-                case "严重": return N.Theme.critColor
-                case "错误": return N.Theme.errorColor
-                case "警告": return N.Theme.warnColor
-                default:     return N.Theme.infoColor
+                case "严重": return Theme.critColor
+                case "错误": return Theme.errorColor
+                case "警告": return Theme.warnColor
+                default:     return Theme.infoColor
             }
         }
     }
 
     Row {
         anchors.fill: parent
-        anchors.margins: N.Theme.spacingMD
-        spacing: N.Theme.spacingMD
+        anchors.margins: Theme.spacingMD
+        spacing: Theme.spacingMD
 
         SeverityBadge {
             anchors.verticalCenter: parent.verticalCenter
@@ -59,31 +59,31 @@ Rectangle {
 
             Text {
                 text: itemRoot.message
-                font.pixelSize: N.Theme.fontBody
-                font.family: N.Theme.fontFamily
+                font.pixelSize: Theme.fontBody
+                font.family: Theme.fontFamily
                 font.weight: Font.Medium
-                color: N.Theme.text
+                color: Theme.text
                 elide: Text.ElideRight
                 maximumLineCount: 1
                 width: parent.width
             }
 
             Row {
-                spacing: N.Theme.spacingSM
+                spacing: Theme.spacingSM
 
                 Text {
                     text: itemRoot.attackType
-                    font.pixelSize: N.Theme.fontSmall
-                    font.family: N.Theme.fontFamily
-                    color: N.Theme.strawberry
+                    font.pixelSize: Theme.fontSmall
+                    font.family: Theme.fontFamily
+                    color: Theme.strawberry
                     visible: itemRoot.attackType !== ""
                 }
 
                 Text {
                     text: "来自 " + itemRoot.source
-                    font.pixelSize: N.Theme.fontSmall
-                    font.family: N.Theme.fontFamily
-                    color: N.Theme.muted
+                    font.pixelSize: Theme.fontSmall
+                    font.family: Theme.fontFamily
+                    color: Theme.muted
                 }
             }
         }
@@ -92,8 +92,8 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: itemRoot.timestamp
             font.pixelSize: 10
-            font.family: N.Theme.fontMono
-            color: N.Theme.muted
+            font.family: Theme.fontMono
+            color: Theme.muted
             width: 48
             horizontalAlignment: Text.AlignRight
         }
