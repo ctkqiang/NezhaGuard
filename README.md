@@ -34,6 +34,7 @@
 15. [单元测试](#15-单元测试)
 16. [开发指南](#16-开发指南)
 17. [项目结构](#17-项目结构)
+18. [Android 应用](#18-android-应用)
 
 ---
 
@@ -725,7 +726,22 @@ cmake -B build -DCMAKE_BUILD_TYPE=Release -G Ninja \
 cmake --build build -j$(nproc)
 ```
 
-### 8.4 编译选项
+### 8.5 Makefile 快捷命令
+
+```bash
+make                # 编译桌面版
+make run            # 编译并运行
+make clean          # 清理桌面构建
+
+make build-android  # 构建 Android APK (Debug, 自动签名)
+make install-apk    # 安装 APK 到已连接设备
+make android-clean  # 清理 Android 构建
+make help           # 显示所有命令
+```
+
+环境变量可按需覆盖：`ANDROID_SDK_ROOT`、`ANDROID_NDK_ROOT`、`JAVA_HOME`、`QT_ANDROID`、`QT_HOST`。
+
+### 8.6 编译选项
 
 | CMake 变量 | 默认值 | 说明 |
 |------------|--------|------|
@@ -1248,7 +1264,7 @@ cmake --build cmake-build-debug/test -j$(sysctl -n hw.ncpu)
 - **头文件**: `#pragma once` + include guard 双保护 (历史兼容)
 - **Indent**: 4 spaces, no tabs
 
-as### 16.5 提交规范
+### 16.5 提交规范
 
 ```
 (type) 中文描述
@@ -1415,7 +1431,131 @@ open https://www.plantuml.com/plantuml/uml/
 │   └── test_theme.cc                # 色板有效性/差异性/格式
 │
 └── logs/                            # 日志输出目录 (.gitignore)
+
+├── android/                          # Android 应用 (Qt Quick / QML)
+│   ├── CMakeLists.txt                # Android CMake 构建 (arm64-v8a, SDK 34)
+│   ├── CMakePresets.json             # CLion CMake 预设 (desktop / android)
+│   ├── main.cc                       # 入口: QGuiApplication + QQmlEngine
+│   ├── build.sh                      # 命令行构建脚本
+│   ├── src/
+│   │   ├── android_bridge.h/cc       # C++ ↔ QML 桥接层 (属性/信号/槽)
+│   │   └── sqlite3.h/c              # SQLite amalgamation (Android NDK 不含)
+│   ├── qml/
+│   │   ├── Main.qml                  # 主窗口: SwipeView + 底部导航
+│   │   ├── Theme.qml                 # 草莓奶霜主题色板 (Singleton)
+│   │   ├── qmldir                    # QML 模块清单
+│   │   ├── pages/                    # 8 个页面
+│   │   │   ├── DashboardPage.qml     # 仪表盘: 雷达 + 统计卡片
+│   │   │   ├── LogMonitorPage.qml    # 实时日志流
+│   │   │   ├── AlertPage.qml         # 安全告警列表
+│   │   │   ├── HoneypotPage.qml      # 蜜罐 9 端口监控
+│   │   │   ├── NetworkPage.qml       # 协议统计
+│   │   │   ├── AppSecurityPage.qml   # SBOM/Webshell/Shellcode 扫描
+│   │   │   ├── ToolsPage.qml         # 9 个系统工具
+│   │   │   └── SettingsPage.qml      # 引擎控制/主题/通知
+│   │   └── components/               # 可复用组件
+│   │       ├── BottomNavBar.qml      # 5 项底部导航
+│   │       ├── StatCard.qml          # 统计卡片
+│   │       ├── AlertItem.qml         # 告警项
+│   │       ├── SeverityBadge.qml     # 严重度徽章
+│   │       ├── RadarAnimation.qml    # 雷达扫描动画
+│   │       └── SpinnerWidget.qml     # 草莓加载器
+│   └── android/                      # Android 原生配置
+│       ├── AndroidManifest.xml
+│       ├── res/values/styles.xml
+│       └── res/xml/network_security_config.xml
 ```
+
+---
+
+---
+
+## 18. Android 应用
+
+NezhaGuard 提供 Android 客户端，基于 Qt 6.5 Quick (QML) + C++26 核心引擎复用，保持与桌面端一致的草莓奶霜视觉风格，针对移动触控 UX 深度适配。
+
+### 18.1 功能
+
+| 页面 | 功能 |
+|------|------|
+| 仪表盘 | 雷达扫描动画 + 4 统计卡片 + 设备信息 + 最近告警 |
+| 监控中心 | 实时日志流 / 安全告警 / 协议统计 (三页 SwipeView 纵向翻阅) |
+| 蜜罐监控 | 9 端口监听状态 + 攻击者会话记录 |
+| 应用安全 | SBOM (CycloneDX/SPDX) / Webshell / Shellcode 一键扫描 |
+| 系统设置 | 引擎启停 / 主题切换 / 8 通道通知开关 / 关于信息 |
+
+### 18.2 架构
+
+```
+┌─ QML UI Layer ────────────────────────────────────────────┐
+│  Main.qml → SwipeView (8 pages) + BottomNavBar            │
+│  Theme.qml (Singleton, 草莓奶霜深色色板)                    │
+│  Components: StatCard, AlertItem, RadarAnimation ...      │
+├─ C++ Bridge (AndroidBridge) ──────────────────────────────┤
+│  Q_PROPERTY 属性绑定 → QML 数据绑定                         │
+│  signals/slots → QML 事件通知                              │
+│  后台线程: 蜜罐 accept / 扫描 / Tor 检查                    │
+├─ Core Engine (复用桌面端) ─────────────────────────────────┤
+│  detector / alert / honeypot / tor_checker                │
+│  sbom_scanner / webshell_scanner / shellcode_detector     │
+│  rule_loader / log_watcher / database_helper              │
+└───────────────────────────────────────────────────────────┘
+```
+
+### 18.3 构建要求
+
+| 组件 | 版本 | 说明 |
+|------|------|------|
+| Qt for Android | 6.5.3+ (arm64-v8a) | `aqt install-qt mac android 6.5.3 android_arm64_v8a` |
+| Qt macOS (宿主编译工具) | 6.5.3 | `aqt install-qt mac desktop 6.5.3 clang_64` |
+| Android NDK | 28.2+ | 交叉编译工具链 |
+| Android SDK | 34 | compileSdk / targetSdk |
+
+### 18.4 构建 APK
+
+```bash
+# 安装 Qt for Android (一次性)
+aqt install-qt mac desktop 6.5.3 clang_64 -O ~/Qt
+aqt install-qt mac android 6.5.3 android_arm64_v8a -O ~/Qt
+
+# 构建 Debug APK (自动签名, 可直接安装)
+make build-android
+
+# 安装到设备
+make install-apk
+
+# 手动构建
+cmake -S android -B cmake-build-buildandroidapk \
+  -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake \
+  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=34 \
+  -DANDROID_SDK_ROOT=$ANDROID_SDK_ROOT \
+  -DCMAKE_PREFIX_PATH=$QT_ANDROID \
+  -DQT_HOST_PATH=$QT_HOST \
+  -GNinja
+cmake --build cmake-build-buildandroidapk --target apk
+```
+
+APK 输出路径: `cmake-build-buildandroidapk/android-build/build/outputs/apk/debug/android-build-debug.apk`
+
+### 18.5 UX 适配
+
+| 桌面端 | Android 端 |
+|--------|-----------|
+| 180px 侧边栏导航 | 底部 5 项 BottomNavBar (草莓粉选中态) |
+| QStackedWidget 切换 | SwipeView 横向滑动 |
+| 多列表格并排 | 单列纵向滚动 Flickable |
+| 鼠标 hover 效果 | 触控热区 ≥ 48px |
+| Ctrl+数字 快捷键 | 滑动 + 点击切换 |
+| 系统托盘 | 前台 Service 通知栏 |
+
+主题完全一致：`Theme.qml` Singleton 从桌面端 `theme.h` 1:1 映射颜色常量（Strawberry `#F298B0`、Mint `#88D8BC`、Bg `#0C0A10` 等）。
+
+### 18.6 已知限制
+
+- **无 pcap 抓包**: Android 无 libpcap，协议统计通过 `/proc/net` 替代
+- **无主动响应**: ICMP/TCP RST 隔离仅桌面端支持
+- **扫描为同步模式**: SBOM/Webshell 在后台线程中运行，大文件可能较慢
+- **AGP 7.4.1 兼容性**: Qt 6.5.3 绑定的 AGP 仅支持到 build-tools 34，构建时自动处理
 
 ---
 

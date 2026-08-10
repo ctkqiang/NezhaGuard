@@ -12,15 +12,10 @@ CMAKE     := cmake
 # ---- Android 配置 ------------------------------------------------------------
 ANDROID_SDK_ROOT  ?= $(HOME)/Library/Android/sdk
 ANDROID_NDK_ROOT  ?= $(ANDROID_SDK_ROOT)/ndk/28.2.13676358
-# Android 构建需要 JDK 17 (Gradle 8.0 不支持 21+)
 ANDROID_JDK := $(shell /usr/libexec/java_home -v 17 2>/dev/null)
 ifeq ($(ANDROID_JDK),)
-  ANDROID_JDK := $(ANDROID_JDK)
+  ANDROID_JDK := $(JAVA_HOME)
 endif
-QT_ANDROID        ?= $(HOME)/Qt/6.5.3/android_arm64_v8a
-QT_HOST           ?= $(HOME)/Qt/6.5.3/macos
-ANDROID_ABI       ?= arm64-v8a
-ANDROID_BUILD_DIR := cmake-build-buildandroidapk
 
 # ---- 平台检测 ----------------------------------------------------------------
 UNAME_S := $(shell uname -s 2>/dev/null || echo Windows)
@@ -68,8 +63,6 @@ help:
 	@echo "    ANDROID_SDK_ROOT = $(ANDROID_SDK_ROOT)"
 	@echo "    ANDROID_NDK_ROOT = $(ANDROID_NDK_ROOT)"
 	@echo "    JAVA_HOME        = $(ANDROID_JDK)"
-	@echo "    QT_ANDROID       = $(QT_ANDROID)"
-	@echo "    QT_HOST          = $(QT_HOST)"
 
 build:
 	@$(CMAKE) -B $(BUILD_DIR) $(CMAKE_FLAGS)
@@ -82,66 +75,32 @@ clean:
 	@rm -rf $(BUILD_DIR)
 	@echo "已清理 $(BUILD_DIR)/"
 
-# ---- Android 目标 ------------------------------------------------------------
+# ---- Android 目标 (Kotlin + Compose + NDK) -----------------------------------
 
 build-android:
-	@echo "=== 哪吒网络安全 · Android APK 构建 ==="
-	@echo "ABI:            $(ANDROID_ABI)"
-	@echo "Android SDK:    $(ANDROID_SDK_ROOT)"
-	@echo "Qt Android:     $(QT_ANDROID)"
-	@echo "Build Dir:      $(ANDROID_BUILD_DIR)"
-	@echo ""
-	@# 检查必要目录
-	@test -d "$(ANDROID_SDK_ROOT)" || { echo "错误: 未找到 Android SDK → $(ANDROID_SDK_ROOT)"; exit 1; }
-	@test -d "$(QT_ANDROID)" || { echo "错误: 未找到 Qt for Android → $(QT_ANDROID)"; exit 1; }
-	@test -d "$(ANDROID_JDK)" || { echo "错误: 未找到 JDK → $(ANDROID_JDK)"; exit 1; }
-	@# 确保只用 Android 34 (AGP 7.4.1 兼容)
-	@for p in $(ANDROID_SDK_ROOT)/platforms/android-3[5-9]*; do \
-		[ -d "$$p" ] && mv "$$p" /tmp/ 2>/dev/null || true; \
-	done
-	@for b in $(ANDROID_SDK_ROOT)/build-tools/3[5-9]*; do \
-		[ -d "$$b" ] && mv "$$b" /tmp/ 2>/dev/null || true; \
-	done
+	@echo "=== 哪吒网络安全 · Android APK 构建 (Kotlin/Compose) ==="
 	@export JAVA_HOME="$(ANDROID_JDK)" && \
-	 export PATH="$$JAVA_HOME/bin:$$PATH" && \
-	 cmake -S android -B $(ANDROID_BUILD_DIR) \
-	   -DCMAKE_TOOLCHAIN_FILE="$(ANDROID_NDK_ROOT)/build/cmake/android.toolchain.cmake" \
-	   -DANDROID_ABI=$(ANDROID_ABI) \
-	   -DANDROID_PLATFORM=34 \
-	   -DANDROID_SDK_ROOT="$(ANDROID_SDK_ROOT)" \
-	   -DCMAKE_PREFIX_PATH="$(QT_ANDROID)" \
-	   -DCMAKE_FIND_ROOT_PATH="$(QT_ANDROID)" \
-	   -DQT_HOST_PATH="$(QT_HOST)" \
-	   -DCMAKE_BUILD_TYPE=Debug \
-	   -GNinja && \
-	 cmake --build $(ANDROID_BUILD_DIR) --parallel $$(sysctl -n hw.ncpu 2>/dev/null || nproc) && \
-	 cmake --build $(ANDROID_BUILD_DIR) --target apk
-	@# 恢复 SDK 平台
-	@for d in /tmp/android-35 /tmp/android-36 /tmp/35.0.0 /tmp/36.0.0 /tmp/36.1.0; do \
-		[ -d "$$d" ] && mv "$$d" "$(ANDROID_SDK_ROOT)/$$(dirname $$(echo $$d | sed 's|/tmp/||'))/" 2>/dev/null || true; \
-	done
+	 export ANDROID_SDK_ROOT="$(ANDROID_SDK_ROOT)" && \
+	 export ANDROID_NDK_ROOT="$(ANDROID_NDK_ROOT)" && \
+	 cd android && ./gradlew assembleDebug
 	@echo ""
-	@APK=$$(find $(ANDROID_BUILD_DIR)/android-build/build/outputs/apk/debug -name "*.apk" 2>/dev/null | head -1); \
+	@APK=$$(find android/app/build/outputs/apk/debug -name "*.apk" 2>/dev/null | head -1); \
 	if [ -n "$$APK" ]; then \
 		echo "✓ APK 构建成功: $$APK"; \
 		ls -lh "$$APK"; \
 	else \
-		echo "✗ APK 构建失败，请检查上面的错误信息"; \
-		exit 1; \
+		echo "✗ APK 构建失败"; exit 1; \
 	fi
 
 install-apk:
-	@APK=$$(find $(ANDROID_BUILD_DIR)/android-build/build/outputs/apk/debug -name "*.apk" 2>/dev/null | head -1); \
+	@APK=$$(find android/app/build/outputs/apk/debug -name "*.apk" 2>/dev/null | head -1); \
 	if [ -z "$$APK" ]; then \
-		APK=$$(find $(ANDROID_BUILD_DIR)/android-build/build/outputs/apk -name "*-signed.apk" 2>/dev/null | head -1); \
-	fi; \
-	if [ -z "$$APK" ]; then \
-		echo "未找到 APK，请先运行 make build-android"; \
-		exit 1; \
+		echo "未找到 APK，请先运行 make build-android"; exit 1; \
 	fi; \
 	echo "安装: $$APK"; \
 	adb install -r "$$APK"
 
 android-clean:
-	@rm -rf $(ANDROID_BUILD_DIR)
-	@echo "已清理 $(ANDROID_BUILD_DIR)/"
+	@cd android && ./gradlew clean 2>/dev/null || true
+	@rm -rf android/app/build android/.gradle
+	@echo "已清理 Android 构建产物"

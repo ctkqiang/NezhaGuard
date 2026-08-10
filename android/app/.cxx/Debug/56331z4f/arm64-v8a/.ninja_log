@@ -1,0 +1,22 @@
+# ninja log v5
+0	810	1786345002456892103	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/ipaddr.cc.o	742fdf12e12a8c58
+1	2877	1786345004456172334	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/log_watcher.cc.o	9cf3f48ed068fcda
+2	3171	1786345004784118551	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/shellcode_detector.cc.o	a52c80bf88dfed03
+3	4016	1786345005645299864	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/utilities/logger.cc.o	2cc774cf1a9ec508
+2	4080	1786345005702815872	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/tor_checker.cc.o	a533f88c0b24d1f2
+1	4638	1786345006250239853	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/rule_loader.cc.o	9f4169c88e959204
+0	4891	1786345006479965841	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/honeypot.cc.o	d3d6f8d40218ff85
+2	5392	1786345006958631414	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/sbom_scanner.cc.o	3dfb32a250d77abb
+3	5822	1786345007317351676	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/webshell_scanner.cc.o	264b25fdbbe7dfbe
+4638	6715	1786345008309639367	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/arena.cc.o	7b9afeadf205bc94
+1	6817	1786345008331216657	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/ipcn.cc.o	bbbd16e554bf4a5
+3173	7738	1786345009336903018	CMakeFiles/nezhaguard_jni.dir/nezhaguard_bridge.cpp.o	9f20a7ee454f0e38
+4891	7782	1786345009397460138	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/decoder.cc.o	4406eccaa6aa950f
+5822	8537	1786345010173000716	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/event.cc.o	15d69d4be95f24b6
+811	8548	1786345010078193060	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/service/notifier.cc.o	4236f161035111c5
+2878	9021	1786345010635247384	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/service/database_helper.cc.o	27865ec5b51b4112
+4080	9646	1786345011259367806	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/alert.cc.o	d452c0f8a6f02ead
+6715	10434	1786345012061218344	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/geo_ip.cc.o	72b7a45ffba0a7a6
+5392	10481	1786345012117425381	CMakeFiles/nezhaguard_jni.dir/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/src/core/detector.cc.o	48b011eb0882fc2
+4016	12031	1786345013582733551	CMakeFiles/nezhaguard_jni.dir/sqlite3.c.o	3ac8100b2f9f593d
+12032	12857	1786345014326257656	/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/app/build/intermediates/cxx/Debug/56331z4f/obj/arm64-v8a/libnezhaguard_jni.so	a43dcd537c5a9561

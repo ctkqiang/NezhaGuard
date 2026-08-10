@@ -47,7 +47,8 @@ namespace Nezha::Core {
             handle_ = nullptr;
         }
         char errbuf[PCAP_ERRBUF_SIZE]{};
-        handle_ = pcap_open_live(iface.c_str(), snaplen, promisc ? 1 : 0, timeout_ms, errbuf);
+        handle_ = pcap_open_live(iface.c_str()
+            , snaplen, promisc ? 1 : 0, timeout_ms, errbuf);
         if (!handle_) {
             err_ = errbuf;
             return false;

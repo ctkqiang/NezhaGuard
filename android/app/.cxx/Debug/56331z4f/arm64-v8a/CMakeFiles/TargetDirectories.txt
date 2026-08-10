@@ -1,0 +1,3 @@
+/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/app/.cxx/Debug/56331z4f/arm64-v8a/CMakeFiles/nezhaguard_jni.dir
+/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/app/.cxx/Debug/56331z4f/arm64-v8a/CMakeFiles/edit_cache.dir
+/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/app/.cxx/Debug/56331z4f/arm64-v8a/CMakeFiles/rebuild_cache.dir

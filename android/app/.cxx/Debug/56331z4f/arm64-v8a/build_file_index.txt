@@ -1,0 +1,1 @@
+/Users/johnmelodyme/Documents/ctkqiang/NezhaGuard/android/app/src/main/jni/CMakeLists.txt
