@@ -1,1 +1,0 @@
---foreign-types=/Users/johnmelodyme/Qt/6.5.3/android_arm64_v8a/./metatypes/qt6qml_relwithdebinfo_metatypes.json,/Users/johnmelodyme/Qt/6.5.3/android_arm64_v8a/./metatypes/qt6core_relwithdebinfo_metatypes.json,/Users/johnmelodyme/Qt/6.5.3/android_arm64_v8a/./metatypes/qt6network_relwithdebinfo_metatypes.json
