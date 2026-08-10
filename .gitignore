@@ -3,6 +3,7 @@ logs/*
 build/
 cmake-build-debug/
 cmake-build-release/
+cmake-build-buildandroidapk/
 *.db
 *.db-shm
 *.db-wal
